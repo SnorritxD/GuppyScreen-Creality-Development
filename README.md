@@ -1348,24 +1348,27 @@ Please respect the licenses of GuppyScreen, LVGL, its dependencies, and any othe
 
 ---
 
-## 📦 Relationship to the K1C 2025/2026 Distribution
+## 📦 Relationship to Printer-Specific Distributions
 
-This repository is the development and source repository for the Creality adaptations of GuppyScreen, including the K1C 2025/2026 work.
+This is the **shared development and source repository** for researching, adapting, building, and testing GuppyScreen across different Creality 3D printers. It is not limited to the K1C series. Printer-specific work should be developed and documented here where it can be shared and maintained alongside the common source.
 
-- **This repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
+- **Shared development and source repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
 - **K1C 2025/2026 installation and distribution repository:** https://github.com/SnorritxD/GuppyScreen-K1C-2025
 
-The normal workflow is:
+The K1C 2025/2026 repository is a separate, printer-specific distribution project. It is used to publish the K1C 2025/2026 executable and its installation-related files; it is not the general development repository for every Creality printer.
 
-1. Clone and modify the source in this Development repository on a development PC.
-2. Build the target executable from that source.
-3. Test the build on the target printer.
-4. Commit and push the source changes to this repository.
-5. When publishing that build, copy the resulting executable into the K1C 2025/2026 distribution repository and publish the binary there.
+The normal workflow for a printer-specific build is:
 
-The two repositories have different purposes. Source-code changes belong in this Development repository; the distribution repository only needs to be updated when a new executable or installation-related file is being published.
+1. Clone and modify the shared source in this Development repository on a development PC.
+2. Make and document any changes needed for the target Creality printer.
+3. Build the executable for that printer's verified hardware and software environment.
+4. Test the build on the actual target printer and record the results.
+5. Commit and push the corresponding source changes to this repository.
+6. Publish the executable in an appropriate printer-specific distribution repository when one is maintained for that printer. For the K1C 2025/2026 build, this is the K1C distribution repository linked above.
 
-For each published executable, record the exact commit from this repository that was used to build it. This is important so that the source corresponding to a particular distributed binary can be identified. A newer Development commit is not automatically the source for an older binary.
+Source-code changes belong in this shared Development repository. A printer-specific distribution repository only needs to be updated when publishing a new executable or installation-related files for that printer.
+
+For each published executable, record the exact commit from this repository that was used to build it. This identifies the source corresponding to that particular binary. A newer Development commit is not automatically the source for an older binary.
 
 This repository is based on the original GuppyScreen source by [ballaswag](https://github.com/ballaswag). Preserve the upstream copyright and license notices in derived source files. Third-party dependencies and submodules retain their own licenses.
 
