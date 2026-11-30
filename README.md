@@ -1348,6 +1348,29 @@ Please respect the licenses of GuppyScreen, LVGL, its dependencies, and any othe
 
 ---
 
+## 📦 Relationship to the K1C 2025/2026 Distribution
+
+This repository is the development and source repository for the Creality adaptations of GuppyScreen, including the K1C 2025/2026 work.
+
+- **This repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
+- **K1C 2025/2026 installation and distribution repository:** https://github.com/SnorritxD/GuppyScreen-K1C-2025
+
+The normal workflow is:
+
+1. Clone and modify the source in this Development repository on a development PC.
+2. Build the target executable from that source.
+3. Test the build on the target printer.
+4. Commit and push the source changes to this repository.
+5. When publishing that build, copy the resulting executable into the K1C 2025/2026 distribution repository and publish the binary there.
+
+The two repositories have different purposes. Source-code changes belong in this Development repository; the distribution repository only needs to be updated when a new executable or installation-related file is being published.
+
+For each published executable, record the exact commit from this repository that was used to build it. This is important so that the source corresponding to a particular distributed binary can be identified. A newer Development commit is not automatically the source for an older binary.
+
+This repository is based on the original GuppyScreen source by [ballaswag](https://github.com/ballaswag). Preserve the upstream copyright and license notices in derived source files. Third-party dependencies and submodules retain their own licenses.
+
+---
+
 ## 📄 License
 
 See the repository and individual project components for their applicable license information.
