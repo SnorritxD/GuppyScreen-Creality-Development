@@ -1351,22 +1351,14 @@ This repository is based on the original GuppyScreen source by [ballaswag](https
 
 ## 📄 License
 
-See the repository and individual project components for their applicable license information.
+GuppyScreen-derived application source is licensed under GNU GPL-3.0. The complete license text is provided at [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). This license notice applies to the GuppyScreen-derived work; it does not assign one blanket license to this repository's original research notes, documentation, or unrelated scripts.
 
-Third-party components may have separate licenses and requirements.
+The vendored third-party components retain their own licenses. Their license texts or upstream notices remain with each component, and the additional font and icon license texts are collected under [LICENSES/third-party/](LICENSES/third-party/). See [LICENSES/THIRD_PARTY_NOTICES.md](LICENSES/THIRD_PARTY_NOTICES.md) for the component map.
 
 ## Upstream source and licensing
 
-This development repository contains GuppyScreen-related source and research work. The original GuppyScreen project is maintained by [ballaswag](https://github.com/ballaswag/guppyscreen) and is licensed under **GNU GPL-3.0**. Its original source and license notices must be retained for GuppyScreen-derived code.
+This repository contains GuppyScreen source derived from [ballaswag/guppyscreen](https://github.com/ballaswag/guppyscreen). Preserve the original copyright and license notices. Modified GuppyScreen files identify their GPL-3.0 terms and the K1C 2025 adaptation date in the file header.
 
-This repository also uses separate Git submodules:
+Third-party source is included in-tree (not as Git submodules). Do not treat the whole repository or every dependency as covered by GPL-3.0.
 
-- [LVGL](https://github.com/lvgl/lvgl)
-- [lv_drivers](https://github.com/littlevgl/lv_drivers)
-- [libhv](https://github.com/ithewei/libhv)
-- [spdlog](https://github.com/gabime/spdlog)
-
-Each submodule remains governed by its own upstream license and copyright notices. Do not treat the whole development repository or all submodules as being covered by one blanket license. Check the relevant upstream repository and notices before redistributing a component.
-
-This repository currently has no root-level LICENSE file assigning a single license to all original research notes, patches, scripts and other repository content.
-
+This repository has no root-level LICENSE assigning a single license to all original research notes, patches, scripts, and other repository content.

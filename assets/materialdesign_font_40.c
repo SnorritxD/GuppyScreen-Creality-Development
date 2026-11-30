@@ -1,3 +1,7 @@
+/*
+ * Generated Material Design Icons font data from Pictogrammers.
+ * License and attribution: LICENSES/third-party/Pictogrammers-MaterialDesign-Font-LICENSE.txt.
+ */
 /*******************************************************************************
  * Size: 40 px
  * Bpp: 4

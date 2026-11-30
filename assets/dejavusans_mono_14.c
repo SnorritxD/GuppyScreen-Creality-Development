@@ -1,3 +1,7 @@
+/*
+ * Generated DejaVu Sans Mono font data.
+ * License and attribution: LICENSES/third-party/DejaVu-Bitstream-Vera-LICENSE.txt.
+ */
 /*******************************************************************************
  * Size: 14 px
  * Bpp: 4

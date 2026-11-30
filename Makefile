@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Modified for the Creality K1C 2025 adaptation; changes recorded 2026-11-30.
+# Full license text: LICENSES/GPL-3.0.txt.
 #
 # Makefile
 #

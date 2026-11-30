@@ -1,3 +1,7 @@
+/*
+ * K1C 2025 adaptation; local changes recorded 2026-11-30.
+ * This vendored libhv component retains its BSD-3-Clause license; see LICENSES/third-party/libhv-BSD-3-Clause.txt.
+ */
 #include "WebSocketClient.h"
 
 #include "base64.h"
