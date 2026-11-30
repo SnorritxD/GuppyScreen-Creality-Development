@@ -198,9 +198,9 @@ void GuppyScreen::loop() {
 
   while (1) {
     lv_lock.lock();
-    static int debug_counter = 0;
-    if ((debug_counter++ % 100) == 0)
-        spdlog::info("LVGL LOOP running");
+    // static int debug_counter = 0;
+    // if ((debug_counter++ % 100) == 0)
+    //     spdlog::info("LVGL LOOP running");
     lv_timer_handler();
     lv_lock.unlock();
 
