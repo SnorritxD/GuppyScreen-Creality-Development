@@ -555,11 +555,9 @@ This is an active development repository for the K1C 2025/2026 adaptation. Treat
 
 ## Credits
 
-This development repository builds on the GuppyScreen project and its open-source ecosystem.
+This development repository builds on the original [GuppyScreen project](https://github.com/ballaswag/guppyscreen).
 
-Credit goes to the original GuppyScreen developers and contributors, as well as the developers of the libraries and components used by the project.
-
-Additional credit belongs to community contributors who test builds and contribute fixes and documentation.
+Credit goes to its developers and contributors, the authors of LVGL and other included libraries, and community members who test this K1C adaptation and share fixes and documentation.
 
 ---
 
