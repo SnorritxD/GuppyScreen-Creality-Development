@@ -547,7 +547,7 @@ For touchscreen problems, include the input-device information.
 
 The Development repository contains source code and build work. The separate [GuppyScreen-K1C-2025 repository](https://github.com/SnorritxD/GuppyScreen-K1C-2025) contains the K1C installation and distribution files.
 
-Only publish a binary there after testing it on the K1C. Record both the exact Development commit and the binary SHA-256 in `BINARY_PROVENANCE.md` so the released file can be traced to its source.
+Only publish a binary there after testing it on the K1C. Record both the exact Development commit and the binary SHA-256 in [BINARY_PROVENANCE.md](https://github.com/SnorritxD/GuppyScreen-K1C-2025/blob/main/BINARY_PROVENANCE.md) so the released file can be traced to its source.
 
 ## Project Status
 
