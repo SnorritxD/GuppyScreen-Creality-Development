@@ -153,7 +153,7 @@ int WebSocketClient::open(const char* _url, const http_headers& headers) {
                         break;
                     }
                     case WS_OPCODE_PONG:
-                        // printf("recv pong\n");
+                        hlogi("websocket PONG received");
                         ping_cnt = 0;
                         break;
                     case WS_OPCODE_TEXT:
@@ -171,12 +171,12 @@ int WebSocketClient::open(const char* _url, const http_headers& headers) {
                     channel->setHeartbeat(ping_interval, [this](){
                         auto& channel = this->channel;
                         if (channel == NULL) return;
-                        if (ping_cnt++ == 3) {
+                        if (ping_cnt++ == 5) {
                             hloge("websocket no pong!");
                             channel->close();
                             return;
                         }
-                        // printf("send ping\n");
+                        hlogi("websocket PING sent");
                         channel->sendPing();
                     });
                 }
