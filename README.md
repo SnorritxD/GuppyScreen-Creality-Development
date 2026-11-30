@@ -1,12 +1,12 @@
 <div align="center">
 
-# 🖥️ GuppyScreen Creality Development
+# 🖥️ GuppyScreen K1C 2025 Development
 
-<strong>A community development and research repository for adapting, building, testing, and investigating GuppyScreen on Creality 3D printers.</strong>
+<strong>A development repository for adapting, building, and testing GuppyScreen specifically for the Creality K1C 2025.</strong>
 
 <br>
 
-This repository is intended as a development environment for researching printer-specific hardware, firmware, display systems, touchscreen input, Linux environments, CPU architectures, toolchains, and GuppyScreen compatibility.
+This repository is the source-code and development environment for the Creality K1C 2025 (Ingenic X2600). It contains the K1C-specific source changes, build work, hardware and firmware research, and test documentation.
 
 <br>
 
@@ -16,7 +16,7 @@ This repository is intended as a development environment for researching printer
 <img src="https://img.shields.io/badge/Approach-Evidence%20First-purple?style=for-the-badge">
 
 
-It is **not limited to one printer model**.
+**Scope: Creality K1C 2025.** Other printer models are outside the scope of this repository.
 
 </div>
 
@@ -66,7 +66,7 @@ The exact build and deployment process may differ between printer models.
 
 GuppyScreen is an alternative touchscreen interface originally developed for compatible 3D printers.
 
-This repository exists to investigate what is required to make GuppyScreen work on additional Creality printer platforms.
+This repository contains the K1C 2025 adaptation of GuppyScreen. Its hardware-specific work is based on the K1C 2025 platform and must not be assumed to work on other Creality printers.
 
 Different Creality printers can use significantly different:
 
@@ -200,7 +200,7 @@ This repository is intended to support work such as:
 * reproducible testing
 * community contributions
 
-The repository should remain useful even when a particular printer has not yet been fully supported.
+The repository documents K1C 2025 development even when individual features remain experimental or unverified.
 
 ---
 
@@ -741,7 +741,7 @@ The repository contains the GuppyScreen source and supporting development materi
 Typical project components include:
 
 ```text
-GuppyScreen-Creality-Development/
+GuppyScreen-K1C-2025-Development/
 ├── README.md
 ├── DEVELOPMENT.md
 ├── Makefile
@@ -938,7 +938,7 @@ This makes it possible for other developers to reproduce the work.
 
 # 🔍 Current Research Platform
 
-One of the current research platforms for this project is the **Creality K1C 2025/2026**.
+The target platform for this project is the **Creality K1C 2025/2026**.
 
 The K1C research environment is being used to investigate several areas, including:
 
@@ -956,7 +956,7 @@ The K1C research environment is being used to investigate several areas, includi
 * firmware differences
 * LVGL integration
 
-The K1C is a current research platform, not the definition of the entire project.
+The K1C 2025/2026 is the specific target of this repository.
 
 Findings from the K1C should only be generalized to other printers when the relevant hardware and software characteristics have been verified.
 
@@ -967,22 +967,7 @@ Findings from the K1C should only be generalized to other printers when the rele
 
 # 🖨️ Other Creality Printers
 
-The same research process can be used for other Creality printers.
-
-Potential future development may include printers such as:
-
-* K1
-* K1 Max
-* K1C
-* K2
-* K3
-* other current or future Creality platforms
-
-These names represent possible development targets and research platforms.
-
-They do **not** automatically indicate that the printer is supported.
-
-Support should only be claimed after the required hardware, software, and runtime behavior have been verified.
+Other Creality printer models are outside the scope of this repository. If GuppyScreen is adapted for another model in the future, that work should be maintained in a separate printer-specific development and distribution repository. Do not assume that the K1C 2025 source or binary is compatible with another printer.
 
 ---
 
@@ -1306,7 +1291,7 @@ The relationship can be thought of as:
 GuppyScreen
       │
       ▼
-GuppyScreen Creality Development
+GuppyScreen K1C 2025 Development
       │
       ├── Printer research
       ├── Shared development
@@ -1348,27 +1333,25 @@ Please respect the licenses of GuppyScreen, LVGL, its dependencies, and any othe
 
 ---
 
-## 📦 Relationship to Printer-Specific Distributions
+## 📦 Relationship to the K1C 2025 Distribution
 
-This is the **shared development and source repository** for researching, adapting, building, and testing GuppyScreen across different Creality 3D printers. It is not limited to the K1C series. Printer-specific work should be developed and documented here where it can be shared and maintained alongside the common source.
+This repository is the **K1C 2025 development and source repository**. It contains the GuppyScreen source changes, research, build work, and test documentation for the Creality K1C 2025/2026 (Ingenic X2600).
 
-- **Shared development and source repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
-- **K1C 2025/2026 installation and distribution repository:** https://github.com/SnorritxD/GuppyScreen-K1C-2025
+- **K1C 2025 development and source:** https://github.com/SnorritxD/GuppyScreen-K1C-2025-Development
+- **K1C 2025 installation and distribution:** https://github.com/SnorritxD/GuppyScreen-K1C-2025
 
-The K1C 2025/2026 repository is a separate, printer-specific distribution project. It is used to publish the K1C 2025/2026 executable and its installation-related files; it is not the general development repository for every Creality printer.
+The normal workflow is:
 
-The normal workflow for a printer-specific build is:
+1. Clone and modify the source in this Development repository on a development PC.
+2. Commit and push the source changes to this repository.
+3. Build the K1C 2025 executable.
+4. Test the build on the actual K1C 2025 printer and record the results.
+5. Copy the resulting `./guppyscreen` executable to the K1C 2025 distribution repository when publishing it.
+6. Commit and push the updated executable to the distribution repository.
 
-1. Clone and modify the shared source in this Development repository on a development PC.
-2. Make and document any changes needed for the target Creality printer.
-3. Build the executable for that printer's verified hardware and software environment.
-4. Test the build on the actual target printer and record the results.
-5. Commit and push the corresponding source changes to this repository.
-6. Publish the executable in an appropriate printer-specific distribution repository when one is maintained for that printer. For the K1C 2025/2026 build, this is the K1C distribution repository linked above.
+Source-code changes belong in this Development repository. The distribution repository contains the published executable and installation-related files.
 
-Source-code changes belong in this shared Development repository. A printer-specific distribution repository only needs to be updated when publishing a new executable or installation-related files for that printer.
-
-For each published executable, record the exact commit from this repository that was used to build it. This identifies the source corresponding to that particular binary. A newer Development commit is not automatically the source for an older binary.
+For every published executable, record the exact commit from this Development repository used to build it. A newer Development commit is not automatically the corresponding source for an older binary.
 
 This repository is based on the original GuppyScreen source by [ballaswag](https://github.com/ballaswag). Preserve the upstream copyright and license notices in derived source files. Third-party dependencies and submodules retain their own licenses.
 
