@@ -92,12 +92,12 @@ int KWebSocketClient::connect(const char* url,
   };
 
   // ping
-  setPingInterval(10000);
+  setPingInterval(60000);
 
   reconn_setting_t reconn;
   reconn_setting_init(&reconn);
-  reconn.min_delay = 200;
-  reconn.max_delay = 2000;
+  reconn.min_delay = 2000;
+  reconn.max_delay = 10000;
   reconn.delay_policy = 2;
   setReconnect(&reconn);
 
