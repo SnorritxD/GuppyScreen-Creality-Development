@@ -563,7 +563,7 @@ Credit goes to its developers and contributors, the authors of LVGL and other in
 
 ## License
 
-GuppyScreen-derived application source is licensed under GNU GPL-3.0. The complete text is in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). This notice applies to GuppyScreen-derived code; it does not assign one blanket license to every original note, script, or other file in this repository.
+The root [LICENSE](LICENSE) contains the GNU GPL-3.0 text and applies to GuppyScreen-derived application code. It does not assign one blanket license to every original note, script, or other file in this repository.
 
 Third-party components retain their own licenses. See [LICENSES/THIRD_PARTY_NOTICES.md](LICENSES/THIRD_PARTY_NOTICES.md) for the component map and [LICENSES/third-party/](LICENSES/third-party/) for collected license texts. Preserve the upstream copyright and license notices when modifying or redistributing source.
 
