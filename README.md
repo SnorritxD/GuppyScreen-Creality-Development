@@ -1279,35 +1279,27 @@ Support should be based on reproducible testing.
 
 ---
 
-# 🔗 Related Printer-Specific Work
+# 🔗 Related K1C 2025 Distribution
 
-This repository is intended to provide a common development and research environment.
-
-Printer-specific projects or configurations may eventually be maintained separately when appropriate.
-
-The relationship can be thought of as:
+This repository contains the K1C 2025 source and development work. The separate K1C distribution repository is used for the published executable and installation-related files.
 
 ```text
-GuppyScreen
-      │
-      ▼
-GuppyScreen K1C 2025 Development
-      │
-      ├── Printer research
-      ├── Shared development
-      ├── Toolchain research
-      ├── Hardware investigation
-      └── Testing
-             │
-             ├── Printer-specific configuration
-             ├── Printer-specific patches
-             └── Printer-specific releases
+GuppyScreen upstream
+       │
+       ▼
+GuppyScreen-K1C-2025-Development
+       │
+       ├── K1C 2025 source changes
+       ├── K1C hardware and firmware research
+       ├── Build and test documentation
+       └── K1C 2025 executable build
+                    │
+                    ▼
+          GuppyScreen-K1C-2025
+          Distribution and installer
 ```
 
-The shared repository should contain reusable knowledge rather than assuming that every printer is identical.
-
----
-
+Other Creality printer models are not covered by this repository. Any future adaptation for another model should be maintained separately.
 
 ---
 
