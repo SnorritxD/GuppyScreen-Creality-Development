@@ -1353,3 +1353,19 @@ Please respect the licenses of GuppyScreen, LVGL, its dependencies, and any othe
 See the repository and individual project components for their applicable license information.
 
 Third-party components may have separate licenses and requirements.
+
+## Upstream source and licensing
+
+This development repository contains GuppyScreen-related source and research work. The original GuppyScreen project is maintained by [ballaswag](https://github.com/ballaswag/guppyscreen) and is licensed under **GNU GPL-3.0**. Its original source and license notices must be retained for GuppyScreen-derived code.
+
+This repository also uses separate Git submodules:
+
+- [LVGL](https://github.com/lvgl/lvgl)
+- [lv_drivers](https://github.com/littlevgl/lv_drivers)
+- [libhv](https://github.com/ithewei/libhv)
+- [spdlog](https://github.com/gabime/spdlog)
+
+Each submodule remains governed by its own upstream license and copyright notices. Do not treat the whole development repository or all submodules as being covered by one blanket license. Check the relevant upstream repository and notices before redistributing a component.
+
+This repository currently has no root-level LICENSE file assigning a single license to all original research notes, patches, scripts and other repository content.
+
