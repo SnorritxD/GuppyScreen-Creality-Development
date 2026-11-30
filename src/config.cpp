@@ -52,7 +52,7 @@ void Config::init(std::string config_path, const std::string thumbdir) {
       {"color", "purple"}
     },
     {
-      {"id", "temperature_sensor chamber_temp"},
+      {"id", "temperature_sensor chassis"},
       {"display_name", "Chamber"},
       {"controllable", false},
       {"color", "blue"}
