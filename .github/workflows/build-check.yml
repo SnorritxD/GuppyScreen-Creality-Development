@@ -1,4 +1,4 @@
-name: MIPS Build Check
+name: Build Check (PC & MIPS)
 
 on:
   push:
@@ -7,9 +7,27 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
+  build-pc-simulator:
+    name: PC Simulator Build
     runs-on: ubuntu-latest
+    steps:
+      - name: Code en submodules ophalen
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
+      - name: Dependencies en SDL2 installeren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libsdl2-dev
+
+      - name: PC Simulator compileren
+        run: |
+          make build
+
+  build-mips:
+    name: MIPS32 Little-Endian Build
+    runs-on: ubuntu-latest
     steps:
       - name: Code en submodules ophalen
         uses: actions/checkout@v4
@@ -19,8 +37,8 @@ jobs:
       - name: MIPS Cross-compiler en CMake installeren
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake gcc-mipsel-linux-gnu g++-mipsel-linux-gnu
+          sudo apt-get install -y build-essential cmake pkg-config gcc-mipsel-linux-gnu g++-mipsel-linux-gnu
 
-      - name: Dependencies en GuppyScreen compileren (MIPS)
+      - name: MIPS Binary compileren
         run: |
           make build CROSS_COMPILE=mipsel-linux-gnu-
