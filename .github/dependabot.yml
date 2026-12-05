@@ -5,15 +5,6 @@
 
 version: 2
 updates:
-  - package-ecosystem: "gitsubmodule"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    ignore:
-      # Houd LVGL vast op de huidige 8.3 revisie
-      - dependency-name: "lvgl"
-
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
