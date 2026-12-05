@@ -10,6 +10,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # Voorkom dat Dependabot LVGL naar v9 update (repo vereist LVGL 8.3 API)
+      - dependency-name: "lvgl"
+        versions: [ ">= 9.0.0" ]
 
   - package-ecosystem: "github-actions"
     directory: "/"
