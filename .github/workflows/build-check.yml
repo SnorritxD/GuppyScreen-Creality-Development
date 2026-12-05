@@ -27,7 +27,7 @@ jobs:
 
   build-mips:
     name: MIPS32 Little-Endian Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Code en submodules ophalen
         uses: actions/checkout@v4
