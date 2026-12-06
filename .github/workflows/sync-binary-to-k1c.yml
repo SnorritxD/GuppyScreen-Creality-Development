@@ -1,10 +1,11 @@
 name: Sync Binary naar GuppyScreen-K1C-2025
 
 on:
+  workflow_dispatch: # Voegt een handmatige 'Run workflow' testknop toe
   push:
     branches: [ main ]
     paths:
-      - 'build/bin/guppyscreen' # Draait ALLEEN als jij een nieuwe binary pusht
+      - 'build/bin/guppyscreen' # Draait automatisch zodra jij een nieuwe binary pusht
 
 jobs:
   sync-binary:
@@ -43,7 +44,7 @@ jobs:
           This record tracks the exact source commit and SHA-256 checksum for the published \`guppyscreen\` executable in this repository.
 
           - **Sync Date:** ${{ steps.meta.outputs.date }}
-          - **Source Repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
+          - **Source Repository:** https://github.com
           - **Source Commit:** \`${{ steps.meta.outputs.commit }}\`
           - **Binary SHA-256:** \`${{ steps.meta.outputs.sha256 }}\`
           - **Architecture:** MIPS32 little-endian (X2600 / XBurst II)
@@ -56,8 +57,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add guppyscreen BINARY_PROVENANCE.md
           if git diff --staged --quiet; then
-            echo "Geen wijzigingen in binary."
-          else
-            git commit -m "chore(binary): sync guppyscreen from development (${{ steps.meta.outputs.commit }})"
-            git push
+            echo "Geen wijzigingen in binary (alleen BINARY_PROVENANCE.md bijgewerkt)."
           fi
+          git commit -m "chore(binary): sync guppyscreen from development (${{ steps.meta.outputs.commit }})"
+          git push
