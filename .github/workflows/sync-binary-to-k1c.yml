@@ -1,0 +1,63 @@
+name: Sync Binary naar GuppyScreen-K1C-2025
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'build/bin/guppyscreen' # Draait ALLEEN als jij een nieuwe binary pusht
+
+jobs:
+  sync-binary:
+    name: Kopieer build/bin/guppyscreen naar K1C-2025
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Development repo ophalen
+        uses: actions/checkout@v4
+
+      - name: SHA-256 en Commit gegevens berekenen
+        id: meta
+        run: |
+          SHA=$(sha256sum build/bin/guppyscreen | awk '{print $1}')
+          COMMIT=$(git rev-parse HEAD)
+          DATE=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          echo "sha256=$SHA" >> $GITHUB_OUTPUT
+          echo "commit=$COMMIT" >> $GITHUB_OUTPUT
+          echo "date=$DATE" >> $GITHUB_OUTPUT
+
+      - name: Distributie-repo (GuppyScreen-K1C-2025) ophalen
+        uses: actions/checkout@v4
+        with:
+          repository: SnorritxD/GuppyScreen-K1C-2025
+          token: ${{ secrets.K1C_DIST_TOKEN }}
+          path: dist-repo
+
+      - name: Binary en BINARY_PROVENANCE.md bijwerken
+        run: |
+          cp build/bin/guppyscreen dist-repo/guppyscreen
+          chmod +x dist-repo/guppyscreen
+
+          cat <<EOF > dist-repo/BINARY_PROVENANCE.md
+          # Binary Provenance
+
+          This record tracks the exact source commit and SHA-256 checksum for the published \`guppyscreen\` executable in this repository.
+
+          - **Sync Date:** ${{ steps.meta.outputs.date }}
+          - **Source Repository:** https://github.com/SnorritxD/GuppyScreen-Creality-Development
+          - **Source Commit:** \`${{ steps.meta.outputs.commit }}\`
+          - **Binary SHA-256:** \`${{ steps.meta.outputs.sha256 }}\`
+          - **Architecture:** MIPS32 little-endian (X2600 / XBurst II)
+          EOF
+
+      - name: Pushen naar GuppyScreen-K1C-2025
+        working-directory: dist-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add guppyscreen BINARY_PROVENANCE.md
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen in binary."
+          else
+            git commit -m "chore(binary): sync guppyscreen from development (${{ steps.meta.outputs.commit }})"
+            git push
+          fi
