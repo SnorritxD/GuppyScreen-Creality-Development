@@ -44,7 +44,7 @@ jobs:
           This record tracks the exact source commit and SHA-256 checksum for the published \`guppyscreen\` executable in this repository.
 
           - **Sync Date:** ${{ steps.meta.outputs.date }}
-          - **Source Repository:** https://github.com
+          - **Source Repository:** ${{ github.server_url }}/${{ github.repository }}
           - **Source Commit:** \`${{ steps.meta.outputs.commit }}\`
           - **Binary SHA-256:** \`${{ steps.meta.outputs.sha256 }}\`
           - **Architecture:** MIPS32 little-endian (X2600 / XBurst II)
