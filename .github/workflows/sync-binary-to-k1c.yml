@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Development repo ophalen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: SHA-256 en Commit gegevens berekenen
         id: meta
@@ -27,7 +27,7 @@ jobs:
           echo "date=$DATE" >> $GITHUB_OUTPUT
 
       - name: Distributie-repo (GuppyScreen-K1C-2025) ophalen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: SnorritxD/GuppyScreen-K1C-2025
           token: ${{ secrets.K1C_DIST_TOKEN }}
