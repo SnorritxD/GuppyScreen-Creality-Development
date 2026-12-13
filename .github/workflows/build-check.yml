@@ -16,6 +16,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: K1C 2025-patches toepassen
+        run: |
+          git -C lvgl apply ../patches/0003-lvgl-dpi-text-scale.patch
+          git -C lv_drivers apply ../patches/0004-k1c-2025-fb1-blank.patch
+          git -C lv_drivers apply ../patches/0005-k1c-2025-evdev-calibration-order.patch
+
       - name: Dependencies en SDL2 installeren
         run: |
           sudo apt-get update
@@ -33,6 +39,12 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: K1C 2025-patches toepassen
+        run: |
+          git -C lvgl apply ../patches/0003-lvgl-dpi-text-scale.patch
+          git -C lv_drivers apply ../patches/0004-k1c-2025-fb1-blank.patch
+          git -C lv_drivers apply ../patches/0005-k1c-2025-evdev-calibration-order.patch
 
       - name: MIPS Cross-compiler en CMake installeren
         run: |
