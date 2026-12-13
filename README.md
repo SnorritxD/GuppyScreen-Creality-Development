@@ -565,7 +565,7 @@ Credit goes to its developers and contributors, the authors of LVGL and other in
 
 ---
 
-## 📜 License
+## License
 
 GuppyScreen-derived application code is licensed under the GNU General Public License, version 3. The complete license text is in the root [LICENSE](LICENSE) file. This notice applies to GuppyScreen-derived code; it does not assign one blanket license to every original note, script, or other file in this repository.
 
