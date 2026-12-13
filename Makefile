@@ -103,6 +103,7 @@ all: default
 
 libhv.a:
 	$(MAKE) -C libhv clean
+	cd libhv && CROSS_COMPILE="$(CROSS_COMPILE)" ./configure
 	$(MAKE) -C libhv CC="$(CC)" CXX="$(CXX)" AR="$(AR)" CROSS_COMPILE="$(CROSS_COMPILE)" -j$(nproc) libhv
 
 libspdlog.a:
