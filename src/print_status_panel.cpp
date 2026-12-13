@@ -1,3 +1,4 @@
+#include "spdlog/fmt/bundled/ranges.h"
 #include "print_status_panel.h"
 #include "finetune_panel.h"
 #include "state.h"

@@ -1,3 +1,4 @@
+#include "spdlog/fmt/bundled/ranges.h"
 #include "bedmesh_panel.h"
 #include "state.h"
 #include "spdlog/spdlog.h"

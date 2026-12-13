@@ -1,0 +1,88 @@
+diff --git a/display/fbdev.c b/display/fbdev.c
+index f649703..4fef1f8 100644
+--- a/display/fbdev.c
++++ b/display/fbdev.c
+@@ -30,7 +30,7 @@
+  *      DEFINES
+  *********************/
+ #ifndef FBDEV_PATH
+-#define FBDEV_PATH  "/dev/fb0"
++#define FBDEV_PATH  "/dev/fb1"
+ #endif
+ 
+ #ifndef DIV_ROUND_UP
+@@ -140,6 +140,12 @@ void fbdev_init(void)
+         perror("Error reading variable information");
+         return;
+     }
++
++    /* Use the first visible page of the K1C's 800x960 virtual framebuffer. */
++    vinfo.yoffset = 0;
++    if(ioctl(fbfd, FBIOPAN_DISPLAY, &vinfo) == -1) {
++        perror("ioctl(FBIOPAN_DISPLAY)");
++    }
+ #endif /* USE_BSD_FBDEV */
+ 
+     LV_LOG_INFO("%dx%d, %dbpp", vinfo.xres, vinfo.yres, vinfo.bits_per_pixel);
+@@ -166,6 +172,33 @@ void fbdev_exit(void)
+     close(fbfd);
+ }
+ 
++void fbdev_blank(void) {
++  if (ioctl(fbfd, FBIOBLANK, FB_BLANK_NORMAL) == -1) {
++    LV_LOG_INFO("Failed to blank display");
++  }
++}
++
++void fbdev_unblank(void) {
++  if (ioctl(fbfd, FBIOBLANK, FB_BLANK_UNBLANK) == -1) {
++    LV_LOG_INFO("Failed to unblank display");
++  }
++
++#if !USE_BSD_FBDEV
++  if (ioctl(fbfd, FBIOGET_VSCREENINFO, &vinfo) == -1) {
++    LV_LOG_INFO("Failed to fetch screen info");
++    return;
++  }
++
++  vinfo.yoffset = 0;
++  if (ioctl(fbfd, FBIOPAN_DISPLAY, &vinfo) == -1) {
++    LV_LOG_INFO("Failed to pan display");
++  }
++#else
++  vinfo.yoffset = 0;
++#endif
++}
++
++
+ /**
+  * Flush a buffer to the marked area
+  * @param drv pointer to driver where this function belongs
+@@ -263,8 +296,12 @@ void fbdev_flush(lv_disp_drv_t * drv, const lv_area_t * area, lv_color_t * color
+         /*Not supported bit per pixel*/
+     }
+ 
+-    //May be some direct update command is required
+-    //ret = ioctl(state->fd, FBIO_UPDATE, (unsigned long)((uintptr_t)rect));
++#if !USE_BSD_FBDEV
++    /* Keep displaying one page; LVGL sends partial screen updates. */
++    if(ioctl(fbfd, FBIOPAN_DISPLAY, &vinfo) == -1) {
++        LV_LOG_INFO("Failed to pan display");
++    }
++#endif
+ 
+     lv_disp_flush_ready(drv);
+ }
+diff --git a/display/fbdev.h b/display/fbdev.h
+index b7f2c81..5e91f91 100644
+--- a/display/fbdev.h
++++ b/display/fbdev.h
+@@ -42,6 +42,8 @@ extern "C" {
+  **********************/
+ void fbdev_init(void);
+ void fbdev_exit(void);
++void fbdev_blank(void);
++void fbdev_unblank(void);
+ void fbdev_flush(lv_disp_drv_t * drv, const lv_area_t * area, lv_color_t * color_p);
+ void fbdev_get_sizes(uint32_t *width, uint32_t *height, uint32_t *dpi);
+ /**

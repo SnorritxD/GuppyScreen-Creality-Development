@@ -256,6 +256,46 @@ Do not manually replace a submodule with a random version unless the change is i
 
 ---
 
+## Patch Sets for Submodules
+
+Some compatibility changes are maintained as patch files in `patches/` instead of as forks of upstream dependencies. Git submodules are pinned to specific revisions, and the patches must be applied to those revisions.
+
+The Makefile does not apply these patches automatically. On a fresh checkout, initialize the submodules first, then apply the patches for the target printer before building. Run the commands only once on a clean submodule checkout.
+
+### K1C 2025 patch selection
+
+| Patch | Target | K1C 2025 |
+| --- | --- | --- |
+| `0001-lv_driver_fb_ioctls.patch` | Older LVGL driver code used by the older K1 workflow | Do not apply to the K1C 2025 submodule. It targets the older driver implementation and overlaps with the K1C framebuffer patch. |
+| `0002-spdlog_fmt_initializer_list.patch` | Legacy spdlog/FMT `fmt::join` workaround | Do not apply as-is to the currently pinned spdlog submodule. The patch fails to match its `format.h`; rebase the fix before using it with this revision. |
+| `0003-lvgl-dpi-text-scale.patch` | LVGL display/theme behavior | Apply to `lvgl`. |
+| `0004-k1c-2025-fb1-blank.patch` | K1C framebuffer selection and fixed visible page | Apply to `lv_drivers`. |
+| `0005-k1c-2025-evdev-calibration-order.patch` | K1C touchscreen axis calibration bounds | Apply to `lv_drivers`. |
+
+The K1C `fmt::join` build fix also includes `spdlog/fmt/bundled/ranges.h` from the affected application source files. These are ordinary changes in `src/`, separate from patch `0002`. Keep and commit those source changes with the main repository. Patch `0002` itself changes only the older spdlog `format.h` implementation and does not apply to the currently pinned spdlog revision.
+
+From the repository root, apply the K1C 2025 patch set after `git submodule update --init --recursive`:
+
+```bash
+git -C lvgl apply ../patches/0003-lvgl-dpi-text-scale.patch
+git -C lv_drivers apply ../patches/0004-k1c-2025-fb1-blank.patch
+git -C lv_drivers apply ../patches/0005-k1c-2025-evdev-calibration-order.patch
+```
+
+Do not apply `0001` to the K1C 2025 driver, and do not apply a patch twice. Patch `0002` has been used to address a `fmt::join` build failure, but its current contents do not apply to this pinned spdlog revision. Rebase that fix against the pinned source before adding it to this K1C patch sequence.
+
+After applying the patches, check the working tree:
+
+```bash
+git status --short
+git -C lvgl diff --stat
+git -C lv_drivers diff --stat
+```
+
+These patch files document changes against the currently pinned dependency revisions. Recheck them whenever a submodule revision is changed.
+
+---
+
 # 8. Current LVGL Development Version
 
 The current development baseline is **LVGL 8.3**.

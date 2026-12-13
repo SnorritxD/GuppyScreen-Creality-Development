@@ -1,3 +1,4 @@
+#include "spdlog/fmt/bundled/ranges.h"
 #include "wifi_panel.h"
 #include "utils.h"
 #include "config.h"

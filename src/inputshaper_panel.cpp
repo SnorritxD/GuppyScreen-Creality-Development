@@ -1,3 +1,4 @@
+#include "spdlog/fmt/bundled/ranges.h"
 #include "inputshaper_panel.h"
 #include "state.h"
 #include "utils.h"

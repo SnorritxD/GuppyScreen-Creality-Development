@@ -1,3 +1,4 @@
+#include "spdlog/fmt/bundled/ranges.h"
 #include "macro_item.h"
 #include "spdlog/spdlog.h"
 

@@ -163,6 +163,10 @@ The repository contains the development source and supporting components.
 
 The exact contents may evolve as development continues.
 
+### Submodule patches
+
+The `patches/` directory contains dependency and printer-specific changes. These patches are not applied automatically by `make`. For the K1C 2025 patch selection and application steps, see [Patch Sets for Submodules](DEVELOPMENT.md#patch-sets-for-submodules).
+
 ---
 
 ## Development Philosophy
